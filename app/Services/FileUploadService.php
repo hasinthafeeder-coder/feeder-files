@@ -53,6 +53,8 @@ class FileUploadService
 
             'PAYMENT_PROOF' => 'payment-proofs',
 
+            'MONTHLY_TARGET_FINE_RECEIPT' => 'monthly-target-fine-receipts',
+
             'INVOICE' => 'invoices',
 
             'NOTIFICATION_BANNER' => 'notification-banners',

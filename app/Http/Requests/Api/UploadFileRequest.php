@@ -130,7 +130,13 @@ class UploadFileRequest extends FormRequest
 
         // Keep uploads working when the installed feeder-core package lags the
         // monorepo enum (PRODUCT_GUIDELINE / EXPENSE_DOCUMENT / NOTIFICATION_BANNER).
-        foreach (['PRODUCT_GUIDELINE', 'EXPENSE_DOCUMENT', 'NOTIFICATION_BANNER', 'MEETING_BANNER'] as $category) {
+        foreach ([
+            'PRODUCT_GUIDELINE',
+            'EXPENSE_DOCUMENT',
+            'NOTIFICATION_BANNER',
+            'MEETING_BANNER',
+            'MONTHLY_TARGET_FINE_RECEIPT',
+        ] as $category) {
             $categories[] = $category;
         }
 
@@ -160,6 +166,10 @@ class UploadFileRequest extends FormRequest
             ],
             FileCategory::PAYMENT_PROOF->value => [
                 ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'],
+                10240,
+            ],
+            'MONTHLY_TARGET_FINE_RECEIPT' => [
+                ['application/pdf', 'image/jpeg'],
                 10240,
             ],
             FileCategory::INVOICE->value => [
@@ -217,6 +227,7 @@ class UploadFileRequest extends FormRequest
             'PRODUCT_GUIDELINE',
             FileCategory::INVOICE->value => 'File must be a PDF document.',
             FileCategory::PAYMENT_PROOF->value => 'File must be a JPG, PNG, WebP image, or PDF document.',
+            'MONTHLY_TARGET_FINE_RECEIPT' => 'File must be a PDF, JPG, or JPEG document.',
             default => 'File type is not allowed for this category.',
         };
     }
