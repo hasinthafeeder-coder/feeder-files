@@ -23,7 +23,12 @@ class File extends Model
     protected static function booted(): void
     {
         static::deleting(function (File $file): bool {
-            if ((string) $file->category === FileCategory::PAYMENT_PROOF->value) {
+            $category = (string) $file->category;
+
+            if (
+                $category === FileCategory::PAYMENT_PROOF->value
+                || $category === FileCategory::COURIER_TICKET_ATTACHMENT->value
+            ) {
                 return false;
             }
 

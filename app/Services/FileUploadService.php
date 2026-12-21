@@ -61,6 +61,8 @@ class FileUploadService
 
             'MEETING_BANNER' => 'meeting-banners',
 
+            'COURIER_TICKET_ATTACHMENT' => 'courier-ticket-attachments',
+
             default => 'temp',
         };
     }

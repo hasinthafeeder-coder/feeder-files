@@ -136,6 +136,7 @@ class UploadFileRequest extends FormRequest
             'NOTIFICATION_BANNER',
             'MEETING_BANNER',
             'MONTHLY_TARGET_FINE_RECEIPT',
+            'COURIER_TICKET_ATTACHMENT',
         ] as $category) {
             $categories[] = $category;
         }
@@ -181,6 +182,10 @@ class UploadFileRequest extends FormRequest
                 ['image/jpeg', 'image/png', 'image/webp'],
                 5120,
             ],
+            'COURIER_TICKET_ATTACHMENT' => [
+                ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf'],
+                5120,
+            ],
             default => null,
         };
     }
@@ -195,6 +200,7 @@ class UploadFileRequest extends FormRequest
             'image/jpeg' => 'jpg',
             'image/png' => 'png',
             'image/webp' => 'webp',
+            'image/gif' => 'gif',
             'application/pdf' => 'pdf',
         ];
 
@@ -228,6 +234,7 @@ class UploadFileRequest extends FormRequest
             FileCategory::INVOICE->value => 'File must be a PDF document.',
             FileCategory::PAYMENT_PROOF->value => 'File must be a JPG, PNG, WebP image, or PDF document.',
             'MONTHLY_TARGET_FINE_RECEIPT' => 'File must be a PDF, JPG, or JPEG document.',
+            'COURIER_TICKET_ATTACHMENT' => 'File must be a JPG, PNG, WebP, GIF image, or PDF document.',
             default => 'File type is not allowed for this category.',
         };
     }

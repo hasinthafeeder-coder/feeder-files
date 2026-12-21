@@ -26,4 +26,14 @@ class FileUploadServiceTest extends TestCase
             $service->directory('BUSINESS_REGISTRATION')
         );
     }
+
+    public function test_courier_ticket_attachment_storage_directory_mapping(): void
+    {
+        $service = new FileUploadService;
+
+        $this->assertSame(
+            'courier-ticket-attachments',
+            $service->directory('COURIER_TICKET_ATTACHMENT')
+        );
+    }
 }
